@@ -28,6 +28,7 @@ use strum::{Display, EnumIter, EnumString, VariantNames};
 pub(crate) const LYCHEE_IGNORE_FILE: &str = ".lycheeignore";
 pub(crate) const LYCHEE_CACHE_FILE: &str = ".lycheecache";
 pub(crate) const LYCHEE_CONFIG_FILE: &str = "lychee.toml";
+pub(crate) const LYCHEE_DOTFILE_CONFIG_FILE: &str = ".lychee.toml";
 
 const HELP_MSG_CACHE: &str = formatcp!(
     "Use request cache stored on disk at `{}`",
@@ -43,8 +44,9 @@ const HELP_MSG_CONFIG_FILE: &str = formatcp!(
 If given multiple times, the configs are merged and later
 occurrences take precedence over previous occurrences.
 
-[default: {}]",
+[default: {} or {}]",
     LYCHEE_CONFIG_FILE,
+    LYCHEE_DOTFILE_CONFIG_FILE,
 );
 #[derive(
     Debug, Deserialize, Default, Clone, Display, EnumIter, EnumString, VariantNames, PartialEq, Eq,

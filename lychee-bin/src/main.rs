@@ -71,7 +71,7 @@ use log::{error, info, warn};
 
 use lychee_lib::filter::PathExcludes;
 
-use options::{HeaderMapExt, LYCHEE_CONFIG_FILE};
+use options::{HeaderMapExt, LYCHEE_CONFIG_FILE, LYCHEE_DOTFILE_CONFIG_FILE};
 use ring as _; // required for apple silicon
 
 use lychee_lib::BasicAuthExtractor;
@@ -144,10 +144,14 @@ fn load_config() -> Result<LycheeOptions> {
     init_logging(&opts.config.verbose(), &opts.config.mode());
 
     if opts.config_files.is_empty() {
-        // Fall back on trying to load the default config file from the current directory
+        // Fall back on trying to load the default config file from the current directory.
+        // Prefer `lychee.toml` over `.lychee.toml` if both exist.
         let default_config = PathBuf::from(LYCHEE_CONFIG_FILE);
+        let dotfile_config = PathBuf::from(LYCHEE_DOTFILE_CONFIG_FILE);
         if default_config.is_file() {
             opts.config = opts.config.merge_file(&default_config)?;
+        } else if dotfile_config.is_file() {
+            opts.config = opts.config.merge_file(&dotfile_config)?;
         }
     } else {
         let configs = opts.config_files.iter().rev(); // reverse so that later args have precedence
